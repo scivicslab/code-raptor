@@ -381,7 +381,7 @@ public class PortalResource {
 
             <header>
               <div class="header-brand">
-                <h1><a href="/">🦅 code-raptor</a></h1>
+                <h1><a href="./">🦅 code-raptor</a></h1>
                 <p id="project-count-header">Cross-project symbol &amp; Javadoc search</p>
               </div>
               <div class="search-forms">
@@ -530,13 +530,13 @@ public class PortalResource {
               // One view is shown at a time. Each view remembers the address that
               // reproduces it, so a reload or a shared link reopens the same view.
               let currentView = 'empty', previousView = 'empty';
-              const viewUrls = { empty: '/' };
+              const viewUrls = { empty: './' };
 
               function showView(name) {
                 if (name !== currentView) { previousView = currentView; currentView = name; }
                 document.querySelectorAll('#right .view').forEach(v =>
                   v.classList.toggle('active', v.id === 'view-' + name));
-                history.replaceState(null, '', viewUrls[name] || '/');
+                history.replaceState(null, '', viewUrls[name] || './');
               }
 
               function setViewUrl(name, url) {
@@ -550,10 +550,11 @@ public class PortalResource {
 
               // ── Documentation pages inside the right pane ───────────────────
               function openDoc(url, title) {
-                if (!url.startsWith('/docs/')) return;
+                if (url.startsWith('/')) url = url.slice(1);
+                if (!url.startsWith('docs/')) return;
                 document.getElementById('doc-frame').src = url;
                 document.getElementById('doc-title').textContent = title || url;
-                viewUrls.doc = '/?doc=' + enc(url);
+                viewUrls.doc = '?doc=' + enc(url);
                 showView('doc');
               }
 
@@ -586,13 +587,13 @@ public class PortalResource {
                 searchQuery = q; searchType = type; allHits = [];
                 document.getElementById('symbol-input').value = q;
                 document.getElementById('symbol-type').value = type;
-                setViewUrl('symbol', '/?q=' + enc(q) + '&type=' + enc(type));
+                setViewUrl('symbol', '?q=' + enc(q) + '&type=' + enc(type));
                 showView('symbol');
                 document.getElementById('symbol-summary').innerHTML = '<span class="loading">Searching…</span>';
                 setInner('symbol-results', '');
                 setInner('symbol-pagination', '');
                 try {
-                  const res = await fetch('/api/symbol?q=' + enc(q) + '&type=' + enc(type));
+                  const res = await fetch('api/symbol?q=' + enc(q) + '&type=' + enc(type));
                   if (!res.ok) {
                     // 503 carries why nothing was searched (GNU Global missing); show that, not a bare status.
                     let message = 'HTTP ' + res.status;
@@ -619,7 +620,7 @@ public class PortalResource {
                 const pageHits = allHits.slice(from, to);
 
                 // Update URL (no reload)
-                const url = '/?q=' + enc(searchQuery) + '&type=' + enc(searchType)
+                const url = '?q=' + enc(searchQuery) + '&type=' + enc(searchType)
                           + (page > 0 ? '&page=' + page : '');
                 setViewUrl('symbol', url);
 
@@ -735,11 +736,11 @@ public class PortalResource {
                 const q = document.getElementById('javadoc-input').value.trim();
                 if (!q) return;
                 showView('javadoc');
-                setViewUrl('javadoc', '/?jq=' + enc(q));
+                setViewUrl('javadoc', '?jq=' + enc(q));
                 document.getElementById('javadoc-count').textContent = '';
                 setInner('javadoc-results', '<div class="status-row">Searching…</div>');
                 try {
-                  const hits = await (await fetch('/api/javadoc?q=' + enc(q))).json();
+                  const hits = await (await fetch('api/javadoc?q=' + enc(q))).json();
                   document.getElementById('javadoc-count').textContent = hits.length;
                   if (hits.length === 0) { setInner('javadoc-results', '<div class="status-row">No results found.</div>'); return; }
                   setInner('javadoc-results', '<div class="result-list">' + hits.map(h =>
@@ -762,7 +763,7 @@ public class PortalResource {
                 page = (page === undefined) ? currentPage : page;
                 q    = (q    === undefined) ? currentFilter : q;
                 try {
-                  const url = '/api/projects?page=' + page + '&size=' + pageSize + (q ? '&q=' + enc(q) : '');
+                  const url = 'api/projects?page=' + page + '&size=' + pageSize + (q ? '&q=' + enc(q) : '');
                   const data = await (await fetch(url)).json();
                   currentPage = data.page; currentFilter = q;
                   document.getElementById('projects-count').textContent = data.total;
@@ -781,7 +782,7 @@ public class PortalResource {
                                   : p.compiledDocs.includes('target/doc') ? 'rustdoc'
                                   : (p.compiledDocs === 'doc/html' || p.compiledDocs === 'docs/html' || p.compiledDocs === 'html') ? 'doxygen'
                                   : 'docs';
-                      tags += '<a class="tag tag-docs doc-link" style="text-decoration:none" href="/docs/' + enc(p.name) + '/index.html" data-doc-title="' + esc(p.name + ' \u203a ' + label) + '">' + label + '</a>';
+                      tags += '<a class="tag tag-docs doc-link" style="text-decoration:none" href="docs/' + enc(p.name) + '/index.html" data-doc-title="' + esc(p.name + ' \u203a ' + label) + '">' + label + '</a>';
                     }
                     const sub = (p.isMaven && p.groupId && p.artifactId)
                       ? '<span style="display:block;font-size:0.72rem;color:var(--text-secondary);font-family:monospace;font-weight:400;margin-top:1px;">' + esc(p.groupId) + ':' + esc(p.artifactId) + '</span>' : '';
@@ -852,7 +853,7 @@ public class PortalResource {
                 btn.classList.remove('build-btn-ok', 'build-btn-err');
                 lastBuildBtn = btn;
                 document.getElementById('log-rerun-btn').style.display = 'none';
-                fetch('/api/rebuild?target=' + enc(target) + (project ? '&project=' + enc(project) : ''), {method: 'POST'})
+                fetch('api/rebuild?target=' + enc(target) + (project ? '&project=' + enc(project) : ''), {method: 'POST'})
                   .then(r => r.json())
                   .then(({buildId, error}) => {
                     if (error) throw new Error(error);
@@ -885,7 +886,7 @@ public class PortalResource {
                 lastBuildBtn = btn;
                 document.getElementById('log-rerun-btn').style.display = 'none';
 
-                fetch('/api/build?project=' + enc(project) + '&task=' + enc(task) + '&buildSystem=' + enc(bs),
+                fetch('api/build?project=' + enc(project) + '&task=' + enc(task) + '&buildSystem=' + enc(bs),
                       {method: 'POST'})
                   .then(r => r.json())
                   .then(({buildId, error}) => {
@@ -905,7 +906,7 @@ public class PortalResource {
 
               function schedulePoll(btn, buildId) {
                 setTimeout(() => {
-                  fetch('/api/build/' + buildId)
+                  fetch('api/build/' + buildId)
                     .then(r => r.json())
                     .then(s => {
                       if (logBuildId === buildId) {
@@ -985,7 +986,7 @@ public class PortalResource {
                 if (!logBuildId || logBuildId === '?') return;
                 stopBtn.disabled = true;
                 stopBtn.textContent = 'Stopping\\u2026';
-                fetch('/api/build/' + logBuildId + '/stop', {method: 'POST'})
+                fetch('api/build/' + logBuildId + '/stop', {method: 'POST'})
                   .catch(() => { stopBtn.disabled = false; stopBtn.innerHTML = '&#9632; Stop'; });
               }
 
@@ -1021,7 +1022,7 @@ public class PortalResource {
                 if (chatModelsLoaded) return;
                 const sel = document.getElementById('chat-model');
                 try {
-                  const res = await fetch('/api/chat/models');
+                  const res = await fetch('api/chat/models');
                   const body = await res.json();
                   if (!res.ok) throw new Error(body.error || ('HTTP ' + res.status));
                   sel.innerHTML = body.models.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('');
@@ -1090,7 +1091,7 @@ public class PortalResource {
                 chatAbort = new AbortController();
                 let answer = null;
                 try {
-                  const res = await fetch('/api/chat', {
+                  const res = await fetch('api/chat', {
                     method: 'POST', headers: {'Content-Type': 'application/json'}, signal: chatAbort.signal,
                     body: JSON.stringify({model, history: chatHistory, question})
                   });
