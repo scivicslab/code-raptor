@@ -519,6 +519,14 @@ public class PortalResource {
             </div>
 
             <script>
+              // The code editor (code-server). When the server is given a URL for it (code.raptor.editor-url, relative
+              // to this page, e.g. "editor/"), the editor is served under this page's own address; otherwise it is the
+              // code-server of the same host on port 8080, which is how code-raptor was first set up.
+              const EDITOR_URL = '%%EDITOR_URL%%';
+              function editorHost() { return EDITOR_URL ? location.host : location.hostname + ':8080'; }
+              function editorBase() {
+                return EDITOR_URL ? new URL(EDITOR_URL, location.href).href.replace(/\\/$/, '') : 'http://' + editorHost();
+              }
               function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
               function shortPath(p) { const m = p.match(/\\/works\\/(.+)/); return m ? m[1] : p; }
               function enc(s) { return encodeURIComponent(s); }
@@ -643,8 +651,8 @@ public class PortalResource {
                 }
 
                 const WORKS   = '%%WORKS_DIR%%';
-                const ideHost = location.hostname + ':8080';
-                const ideBase = 'http://' + ideHost;
+                const ideHost = editorHost();
+                const ideBase = editorBase();
 
                 function makeIdeUrl(h) {
                   const abs    = h.file.startsWith(WORKS) ? h.file : WORKS + h.file;
@@ -786,7 +794,7 @@ public class PortalResource {
                     }
                     const sub = (p.isMaven && p.groupId && p.artifactId)
                       ? '<span style="display:block;font-size:0.72rem;color:var(--text-secondary);font-family:monospace;font-weight:400;margin-top:1px;">' + esc(p.groupId) + ':' + esc(p.artifactId) + '</span>' : '';
-                    const ideUrl = 'http://' + location.hostname + ':8080/?folder=' + enc('%%WORKS_DIR%%' + p.name);
+                    const ideUrl = editorBase() + '/?folder=' + enc('%%WORKS_DIR%%' + p.name);
                     const hasBuild = !!p.buildSystem;
                     // Maven/Gradle/Cargo ship a doc generator; for C/C++ build systems the
                     // Docs task runs Doxygen, auto-generating a Doxyfile when one is absent.
@@ -1212,10 +1220,17 @@ public class PortalResource {
         return config.getWorksDir().toString() + "/";
     }
 
+    /** Makes a configured value safe inside a single-quoted JavaScript string in the page. */
+    static String jsStringContent(String value) {
+        return value.replace("\\", "\\\\").replace("'", "\\'").replace("<", "\\u003c").replace("\n", "").replace("\r", "");
+    }
+
     @GET
     @Produces(MediaType.TEXT_HTML)
     public String portal() {
-        return PORTAL_HTML.replace("%%WORKS_DIR%%", worksDirPrefix());
+        return PORTAL_HTML
+            .replace("%%WORKS_DIR%%", worksDirPrefix())
+            .replace("%%EDITOR_URL%%", jsStringContent(config.getEditorUrl()));
     }
 
     /**

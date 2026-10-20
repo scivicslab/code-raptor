@@ -17,6 +17,9 @@ public class CodeRaptorConfig {
     @ConfigProperty(name = "code.raptor.works-dir", defaultValue = "${user.home}/works")
     String worksDirRaw;
 
+    @ConfigProperty(name = "code.raptor.editor-url", defaultValue = "")
+    String editorUrl;
+
     /**
      * Returns the resolved works directory path.
      * Expands leading ~/ to the user home directory.
@@ -27,6 +30,14 @@ public class CodeRaptorConfig {
             dir = System.getProperty("user.home") + dir.substring(1);
         }
         return Path.of(dir);
+    }
+
+    /**
+     * Returns where the code editor is served, relative to the portal page (for example {@code editor/}), or an empty
+     * string when the editor is the code-server of the same host on port 8080.
+     */
+    public String getEditorUrl() {
+        return editorUrl == null ? "" : editorUrl.trim();
     }
 
     /**
