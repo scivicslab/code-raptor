@@ -5,6 +5,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.nio.file.Path;
+import java.util.Optional;
 
 /**
  * Application-wide configuration for code-raptor.
@@ -17,8 +18,9 @@ public class CodeRaptorConfig {
     @ConfigProperty(name = "code.raptor.works-dir", defaultValue = "${user.home}/works")
     String worksDirRaw;
 
-    @ConfigProperty(name = "code.raptor.editor-url", defaultValue = "")
-    String editorUrl;
+    // Optional, not defaultValue = "": Quarkus reads an empty default as no value and refuses to start.
+    @ConfigProperty(name = "code.raptor.editor-url")
+    Optional<String> editorUrl;
 
     /**
      * Returns the resolved works directory path.
@@ -37,7 +39,7 @@ public class CodeRaptorConfig {
      * string when the editor is the code-server of the same host on port 8080.
      */
     public String getEditorUrl() {
-        return editorUrl == null ? "" : editorUrl.trim();
+        return editorUrl == null ? "" : editorUrl.map(String::trim).orElse("");
     }
 
     /**

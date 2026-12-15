@@ -1198,6 +1198,12 @@ public class PortalResource {
                   javadocSearch();
                 } else if (params.get('doc')) {
                   openDoc(params.get('doc'), params.get('doc'));
+                } else if (params.get('edit')) {
+                  // ?edit=<absolute path>: hand the file to code-server, in the same URL form as the search results.
+                  const works = '%%WORKS_DIR%%';
+                  const fUri = 'vscode-remote://' + editorHost() + params.get('edit');
+                  const pl = JSON.stringify([['openFile', fUri]]);
+                  location.replace(editorBase() + '/?folder=' + enc(works.slice(0,-1)) + '&payload=' + enc(pl));
                 }
               })();
 
