@@ -129,7 +129,7 @@ public class PortalResource {
                 --shadow: rgba(0, 0, 0, 0.5);
                 --backdrop: rgba(0, 0, 0, 0.6);
               }
-              html[data-theme="forest"] {
+              html[data-theme="chalkboard"] {
                 color-scheme: dark;
                 --bg-primary: #1a4534;
                 --bg-secondary: #153a2b;
@@ -343,7 +343,8 @@ public class PortalResource {
                 // Before the style is applied, so a saved theme does not flash the default one first.
                 // Names other programs of the family used to save are read as the theme that replaced them.
                 function themeName(saved) {
-                  if (['mist', 'dusk', 'black', 'zenburn', 'dracula', 'forest', 'wine', 'light-clean', 'light-warm'].includes(saved)) return saved;
+                  if (saved === 'forest') return 'chalkboard'; // the name Chalkboard had at first
+                  if (['mist', 'dusk', 'black', 'zenburn', 'dracula', 'chalkboard', 'wine', 'light-clean', 'light-warm'].includes(saved)) return saved;
                   return String(saved).startsWith('dark-') ? 'dusk' : 'mist';
                 }
                 document.documentElement.setAttribute('data-theme', themeName(localStorage.getItem('code-raptor-theme')));
@@ -655,7 +656,7 @@ public class PortalResource {
                   <option value="black">Black</option>
                   <option value="zenburn">Zenburn</option>
                   <option value="dracula">Dracula</option>
-                  <option value="forest">Forest</option>
+                  <option value="chalkboard">Chalkboard</option>
                   <option value="wine">Wine</option>
                   <option value="light-clean">Light Clean</option>
                   <option value="light-warm">Light Warm</option>

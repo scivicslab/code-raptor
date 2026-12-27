@@ -41,7 +41,7 @@ public class ResponsiveE2E {
     static final List<Size> SIZES = List.of(new Size(390, 844, true), new Size(667, 375, true),
             new Size(844, 390, true), new Size(768, 1024, true), new Size(1024, 768, true), PC);
 
-    static final List<String> THEMES = List.of("mist", "dusk", "black", "zenburn", "dracula", "forest", "wine", "light-clean", "light-warm");
+    static final List<String> THEMES = List.of("mist", "dusk", "black", "zenburn", "dracula", "chalkboard", "wine", "light-clean", "light-warm");
     static final String THEME_KEY = "code-raptor-theme";
 
     static String base = "http://localhost:29350";
@@ -422,7 +422,7 @@ public class ResponsiveE2E {
                 page.reload();
                 page.waitForTimeout(400);
                 check("light-warm".equals(theme(page)) && "light-warm".equals(page.inputValue("#theme-select")), "the choice is kept");
-                for (String[] old : new String[][] {{"dark-catppuccin", "dusk"}, {"dark-nord", "dusk"}, {"dark-blue", "dusk"},
+                for (String[] old : new String[][] {{"forest", "chalkboard"}, {"dark-catppuccin", "dusk"}, {"dark-nord", "dusk"}, {"dark-blue", "dusk"},
                         {"light-blue", "mist"}, {"light-green", "mist"}, {"light-red", "mist"}, {"light-clean", "light-clean"},
                         {"light-warm", "light-warm"}, {"no-such-theme", "mist"}}) {
                     page.evaluate("a => localStorage.setItem(a[0], a[1])", List.of(THEME_KEY, old[0]));
