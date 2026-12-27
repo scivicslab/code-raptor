@@ -25,89 +25,161 @@ public class PortalResource {
 
     private static final String COMMON_CSS = """
               :root {
-                --bg-primary:    #1e1e2e;
-                --bg-secondary:  #313244;
-                --bg-tertiary:   #45475a;
-                --text-primary:  #cdd6f4;
-                --text-secondary:#a6adc8;
-                --accent:        #a6e3a1;
-                --accent2:       #89b4fa;
-                --accent3:       #cba6f7;
-                --border:        #585b70;
-                --red:           #f38ba8;
-                --yellow:        #f9e2af;
+                color-scheme: light;
+                --bg-primary: #c4c9d2;
+                --bg-secondary: #b9bfca;
+                --bg-tertiary: #d5d9e0;
+                --user-bg: #d0d8ea;
+                --code-bg: #cdd2da;
+                --text-primary: #182033;
+                --text-secondary: #38415a;
+                --accent-blue: #1b3fae;
+                --green: #0d4f2e;
+                --red: #8a1622;
+                --yellow: #5e3d00;
+                --mauve: #58289a;
+                --cyan: #0b4a5a;
+                --on-accent: #ffffff;
+                --control-border: #5c6478;
+                --border-color: #9ca4b3;
+                --shadow: rgba(24,32,51,.28);
+                --backdrop: rgba(0,0,0,.45);
+              }
+              html[data-theme="dusk"] {
+                color-scheme: dark;
+                --bg-primary: #3d4454;
+                --bg-secondary: #343b4a;
+                --bg-tertiary: #4a5263;
+                --user-bg: #44506e;
+                --code-bg: #323846;
+                --text-primary: #edf1fa;
+                --text-secondary: #c9d0de;
+                --accent-blue: #b3c7ff;
+                --green: #a5dcb8;
+                --red: #ffbcbc;
+                --yellow: #f0d08a;
+                --mauve: #dcc4fa;
+                --cyan: #a0dbe6;
+                --on-accent: #182033;
+                --control-border: #9ba5ba;
+                --border-color: #5f697e;
+                --shadow: rgba(12,16,26,.45);
+                --backdrop: rgba(0,0,0,.55);
+              }
+              html[data-theme="light-clean"] {
+                color-scheme: light;
+                --bg-primary: #ffffff;
+                --bg-secondary: #f0f2f5;
+                --bg-tertiary: #e4e6eb;
+                --user-bg: #e7f3ff;
+                --code-bg: #f6f8fa;
+                --text-primary: #1c1e21;
+                --text-secondary: #5e656e;
+                --accent-blue: #0260ce;
+                --green: #03742b;
+                --red: #c90632;
+                --yellow: #825e00;
+                --mauve: #7542db;
+                --cyan: #026e85;
+                --on-accent: #ffffff;
+                --control-border: #7e8185;
+                --border-color: #ced0d4;
+                --shadow: rgba(28,30,33,.22);
+                --backdrop: rgba(0,0,0,.45);
+              }
+              html[data-theme="light-warm"] {
+                color-scheme: light;
+                --bg-primary: #faf6f0;
+                --bg-secondary: #f0ebe3;
+                --bg-tertiary: #e6dfd5;
+                --user-bg: #eee8de;
+                --code-bg: #ede7dd;
+                --text-primary: #3d3529;
+                --text-secondary: #695f50;
+                --accent-blue: #34667f;
+                --green: #45693a;
+                --red: #a53e40;
+                --yellow: #7c5b01;
+                --mauve: #725393;
+                --cyan: #226b67;
+                --on-accent: #ffffff;
+                --control-border: #867b6d;
+                --border-color: #d5cec4;
+                --shadow: rgba(61,53,41,.22);
+                --backdrop: rgba(0,0,0,.45);
               }
               * { box-sizing: border-box; margin: 0; padding: 0; }
-              html, body { height: 100%; }
-              body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+              html { height: 100%; }
+              body { height: 100%; height: 100dvh; }
+              body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15px;
                      background: var(--bg-primary); color: var(--text-primary);
                      display: flex; flex-direction: column; overflow: hidden; }
 
               /* ── Header ── */
               header {
                 background: var(--bg-secondary);
-                border-bottom: 1px solid var(--border);
+                border-bottom: 1px solid var(--border-color);
                 padding: 0.55rem 1.2rem; flex-shrink: 0;
                 display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
               }
               .header-brand { display: flex; align-items: baseline; gap: 0.75rem; }
               .header-brand h1 { font-size: 1.1rem; font-weight: 700; }
               .header-brand h1 a { color: inherit; text-decoration: none; }
-              .header-brand h1 a:hover { color: var(--accent2); }
-              .header-brand p  { font-size: 0.78rem; color: var(--text-secondary); }
+              .header-brand h1 a:hover { color: var(--accent-blue); }
+              .header-brand p  { font-size: 12px; color: var(--text-secondary); }
 
               .search-forms { display: flex; gap: 1rem; flex-wrap: wrap; margin-left: auto; align-items: center; }
               .search-group { display: flex; gap: 0.4rem; align-items: center; }
               .search-group label {
-                font-size: 0.75rem; color: var(--text-secondary);
+                font-size: 12px; color: var(--text-secondary);
                 white-space: nowrap; font-weight: 600;
                 text-transform: uppercase; letter-spacing: 0.05em;
               }
               .search-group input[type=text] {
-                padding: 0.32rem 0.7rem; border-radius: 4px;
-                border: 1px solid var(--border);
+                padding: 0.32rem 0.7rem; border-radius: 6px;
+                border: 1px solid var(--control-border);
                 background: var(--bg-primary); color: var(--text-primary);
-                font-size: 0.875rem; flex: 1; min-width: 0; outline: none;
+                font-size: 15px; flex: 1; min-width: 0; outline: none;
               }
-              .search-group input[type=text]:focus { border-color: var(--accent2); }
+              .search-group input[type=text]:focus { border-color: var(--accent-blue); }
               .search-group input[type=text]::placeholder { color: var(--text-secondary); }
               .search-group select {
-                padding: 0.32rem 0.5rem; border-radius: 4px;
-                border: 1px solid var(--border);
+                padding: 0.32rem 0.5rem; border-radius: 6px;
+                border: 1px solid var(--control-border);
                 background: var(--bg-tertiary); color: var(--text-primary);
-                font-size: 0.8rem; cursor: pointer; outline: none;
+                font-size: 13px; cursor: pointer; outline: none;
               }
               .btn {
-                padding: 0.32rem 0.8rem; border-radius: 4px;
-                border: 1px solid var(--border);
+                padding: 0.32rem 0.8rem; border-radius: 6px;
+                border: 1px solid var(--control-border);
                 background: var(--bg-tertiary); color: var(--text-primary);
-                font-size: 0.8rem; font-weight: 600; cursor: pointer;
+                font-size: 13px; font-weight: 600; cursor: pointer;
                 white-space: nowrap;
               }
-              .btn:hover { border-color: var(--accent); color: var(--accent); }
+              .btn:hover { border-color: var(--green); color: var(--green); }
               .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-              .btn-primary { background: var(--accent); color: #1e1e2e; border-color: var(--accent); }
-              .btn-primary:hover { background: #94d5a0; border-color: #94d5a0; color: #1e1e2e; }
+              .btn-primary { background: var(--green); color: var(--on-accent); border-color: var(--green); }
+              .btn-primary:hover { background: var(--green); border-color: var(--on-accent); color: var(--on-accent); }
 
-              .separator { width: 1px; height: 24px; background: var(--border); margin: 0 0.2rem; align-self: center; flex-shrink: 0; }
+              .separator { width: 1px; height: 24px; background: var(--border-color); margin: 0 0.2rem; align-self: center; flex-shrink: 0; }
 
               /* ── Two panes: search forms and projects on the left, what was asked for on the right ── */
               #layout { flex: 1; display: flex; min-height: 0; }
               #left  { width: 460px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; }
-              .left-tabs { display: flex; gap: 0.2rem; padding: 0.5rem 1rem 0; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+              .left-tabs { display: flex; gap: 0.2rem; padding: 0.5rem 1rem 0; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
               .left-tab { background: none; border: 1px solid transparent; border-bottom: none; color: var(--text-secondary);
-                          padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; border-radius: 4px 4px 0 0;
+                          padding: 0.35rem 0.9rem; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 6px 4px 0 0;
                           text-transform: uppercase; letter-spacing: 0.05em; }
               .left-tab:hover { color: var(--text-primary); }
-              .left-tab.active { color: var(--accent); border-color: var(--border); background: var(--bg-primary); margin-bottom: -1px; }
+              .left-tab.active { color: var(--green); border-color: var(--border-color); background: var(--bg-primary); margin-bottom: -1px; }
               .left-panel { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; }
               .left-panel.active { display: block; }
               #panel-chat.active { display: flex; flex-direction: column; overflow: hidden; }
               #right { flex: 1; min-width: 0; overflow-y: auto; }
               /* Draggable divider between the two panes. */
-              #pane-splitter { flex: 0 0 6px; cursor: col-resize; background: var(--border);
-                               border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-              #pane-splitter:hover { background: var(--accent); }
+              #pane-splitter { flex: 0 0 6px; cursor: col-resize; background: var(--border-color);
+                               border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); }
+              #pane-splitter:hover { background: var(--green); }
               /* While dragging, freeze the iframe so it does not swallow the mouse. */
               body.pane-dragging { cursor: col-resize; user-select: none; }
               body.pane-dragging #doc-frame { pointer-events: none; }
@@ -116,92 +188,103 @@ public class PortalResource {
               #view-doc.active, #view-build.active { display: flex; flex-direction: column; height: 100%; padding: 0; }
 
               .section-label {
-                font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);
+                font-size: 12px; font-weight: 600; color: var(--text-secondary);
                 text-transform: uppercase; letter-spacing: 0.06em;
                 margin-bottom: 0.6rem;
-                border-bottom: 1px solid var(--border); padding-bottom: 0.35rem;
+                border-bottom: 1px solid var(--border-color); padding-bottom: 0.35rem;
                 display: flex; align-items: center; gap: 0.5rem;
               }
               .count-badge {
-                font-size: 0.72rem; font-weight: 600;
-                background: var(--bg-tertiary); color: var(--accent);
-                border: 1px solid var(--border); border-radius: 3px;
+                font-size: 12px; font-weight: 600;
+                background: var(--bg-tertiary); color: var(--green);
+                border: 1px solid var(--border-color); border-radius: 6px;
                 padding: 0.05rem 0.4rem; font-family: monospace;
               }
               .status-row {
-                padding: 10px 14px; font-size: 0.83rem; color: var(--text-secondary);
-                background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px;
+                padding: 10px 14px; font-size: 13px; color: var(--text-secondary);
+                background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px;
                 margin-bottom: 1.5rem;
               }
               .status-row.error { color: var(--red); }
 
               /* ── Build action buttons ── */
               .build-btn {
-                font-size: 0.72rem; padding: 0.1rem 0.5rem;
-                border-radius: 3px; border: 1px solid var(--border);
+                font-size: 12px; padding: 0.1rem 0.5rem;
+                border-radius: 6px; border: 1px solid var(--control-border);
                 background: var(--bg-tertiary); color: var(--text-secondary);
                 cursor: pointer; font-family: 'SFMono-Regular', Consolas, monospace;
                 min-width: 3rem; text-align: center; flex-shrink: 0;
               }
-              .build-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+              .build-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
               .build-btn:disabled { opacity: 0.5; cursor: not-allowed; }
               .build-btn-running { border-color: var(--yellow) !important; color: var(--yellow) !important;
                                    animation: blink 1s step-start infinite; }
-              .build-btn-ok  { border-color: var(--accent) !important; color: var(--accent) !important; }
+              .build-btn-ok  { border-color: var(--green) !important; color: var(--green) !important; }
               .build-btn-err { border-color: var(--red)    !important; color: var(--red)    !important; }
               @keyframes blink { 50% { opacity: 0.45; } }
             """;
 
     // ── Portal page (/) ──────────────────────────────────────────────────────
+    // Joined at run time: as one compile-time constant the page is longer than a class file can hold.
     private static final String PORTAL_HTML = """
             <!DOCTYPE html>
             <html lang="en">
             <head>
               <meta charset="UTF-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+              <meta name="theme-color" content="#b9bfca">
               <title>code-raptor</title>
+              <script>
+                // Before the style is applied, so a saved theme does not flash the default one first.
+                // Names other programs of the family used to save are read as the theme that replaced them.
+                function themeName(saved) {
+                  if (['mist', 'dusk', 'light-clean', 'light-warm'].includes(saved)) return saved;
+                  return String(saved).startsWith('dark-') ? 'dusk' : 'mist';
+                }
+                document.documentElement.setAttribute('data-theme', themeName(localStorage.getItem('code-raptor-theme')));
+              </script>
               <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦅</text></svg>">
               <style>
-            """ + COMMON_CSS + """
+            """.concat(COMMON_CSS).concat("""
                 /* ── Project list ── */
-                .project-list { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px 8px 0 0; overflow: hidden; }
-                .project-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+                .project-list { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px 8px 0 0; overflow: hidden; }
+                .project-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-bottom: 1px solid var(--border-color); }
                 .project-row:last-child { border-bottom: none; }
-                .project-name { font-size: 0.92rem; font-weight: 700; flex-basis: 100%; }
+                .project-name { font-size: 13px; font-weight: 700; flex-basis: 100%; }
                 .project-name a { color: var(--text-primary); text-decoration: none; }
-                .project-name a:hover { color: var(--accent2); text-decoration: underline; }
+                .project-name a:hover { color: var(--accent-blue); text-decoration: underline; }
                 .project-labels { flex: 1; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-                .tag { font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 3px; border: 1px solid var(--border); font-family: 'SFMono-Regular', Consolas, monospace; }
-                .tag-lang    { background: var(--bg-tertiary); color: var(--accent3); }
-                .tag-build   { background: var(--bg-tertiary); color: var(--accent2); }
-                .tag-docs    { background: var(--bg-tertiary); color: var(--accent); }
+                .tag { font-size: 12px; padding: 0.1rem 0.45rem; border-radius: 6px; border: 1px solid var(--border-color); font-family: 'SFMono-Regular', Consolas, monospace; }
+                .tag-lang    { background: var(--bg-tertiary); color: var(--mauve); }
+                .tag-build   { background: var(--bg-tertiary); color: var(--accent-blue); }
+                .tag-docs    { background: var(--bg-tertiary); color: var(--green); }
                 .tag-unknown { background: var(--bg-tertiary); color: var(--text-secondary); }
 
                 /* ── Search result cards (Javadoc) ── */
-                .result-list { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
-                .result-row { padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+                .result-list { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+                .result-row { padding: 8px 14px; border-bottom: 1px solid var(--border-color); font-size: 13px; }
                 .result-row:last-child { border-bottom: none; }
                 .hit-title { font-weight: 700; color: var(--text-primary); }
                 .hit-title a { color: var(--text-primary); text-decoration: none; }
-                .hit-title a:hover { color: var(--accent2); text-decoration: underline; }
-                .hit-url { font-family: 'SFMono-Regular', Consolas, monospace; color: var(--accent2); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-                .hit-snippet { color: var(--text-secondary); font-size: 0.8rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                .hit-title a:hover { color: var(--accent-blue); text-decoration: underline; }
+                .hit-url { font-family: 'SFMono-Regular', Consolas, monospace; color: var(--accent-blue); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                .hit-snippet { color: var(--text-secondary); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
                 /* ── Pager ── */
-                .pager { display: flex; align-items: center; gap: 0.5rem; padding: 8px 14px; background: var(--bg-secondary); border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+                .pager { display: flex; align-items: center; gap: 0.5rem; padding: 8px 14px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-top: none; border-radius: 0 0 8px 8px; font-size: 13px; color: var(--text-secondary); margin-bottom: 1.5rem; }
                 .pager-info { flex: 1; }
-                .pager .btn { padding: 0.2rem 0.6rem; font-size: 0.78rem; }
+                .pager .btn { padding: 0.2rem 0.6rem; font-size: 12px; }
                 .pager .btn:disabled { opacity: 0.35; cursor: not-allowed; }
                 .pager-pages { display: flex; gap: 0.25rem; flex-wrap: wrap; }
-                .pager-page { padding: 0.2rem 0.55rem; border-radius: 3px; font-size: 0.78rem; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; }
-                .pager-page.active { background: var(--accent); color: #1e1e2e; border-color: var(--accent); font-weight: 700; }
-                .pager-page:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
-                .pager-ellipsis { padding: 0.2rem 0.3rem; font-size: 0.78rem; color: var(--text-secondary); }
+                .pager-page { padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 12px; border: 1px solid var(--control-border); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; }
+                .pager-page.active { background: var(--green); color: var(--on-accent); border-color: var(--green); font-weight: 700; }
+                .pager-page:hover:not(.active) { border-color: var(--green); color: var(--green); }
+                .pager-ellipsis { padding: 0.2rem 0.3rem; font-size: 12px; color: var(--text-secondary); }
 
-                .filter-input { padding: 0.18rem 0.55rem; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary); font-size: 0.78rem; width: 120px; outline: none; font-weight: 400; text-transform: none; letter-spacing: 0; }
-                .filter-input:focus { border-color: var(--accent2); }
+                .filter-input { padding: 0.18rem 0.55rem; border-radius: 6px; border: 1px solid var(--control-border); background: var(--bg-primary); color: var(--text-primary); font-size: 12px; width: 120px; outline: none; font-weight: 400; text-transform: none; letter-spacing: 0; }
+                .filter-input:focus { border-color: var(--accent-blue); }
                 .filter-input::placeholder { color: var(--text-secondary); }
-                select.page-size { padding: 0.18rem 0.4rem; border-radius: 3px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text-primary); font-size: 0.78rem; cursor: pointer; outline: none; }
+                select.page-size { padding: 0.18rem 0.4rem; border-radius: 6px; border: 1px solid var(--control-border); background: var(--bg-tertiary); color: var(--text-primary); font-size: 12px; cursor: pointer; outline: none; }
 
                 /* ── Build actions column ── */
                 .project-actions { display: flex; gap: 0.3rem; align-items: center; flex-shrink: 0; }
@@ -210,56 +293,56 @@ public class PortalResource {
                 .result-summary {
                   display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap;
                   padding: 0.6rem 0; margin-bottom: 1.5rem;
-                  border-bottom: 1px solid var(--border);
+                  border-bottom: 1px solid var(--border-color);
                 }
                 .result-count { font-weight: 700; font-size: 1.05rem; }
-                .result-query { color: var(--accent); font-family: 'SFMono-Regular', Consolas, monospace; font-size: 1rem; }
+                .result-query { color: var(--green); font-family: 'SFMono-Regular', Consolas, monospace; font-size: 1rem; }
                 .result-type-badge {
-                  font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 3px;
-                  background: var(--bg-tertiary); color: var(--accent2);
-                  border: 1px solid var(--border); font-family: monospace;
+                  font-size: 12px; padding: 0.12rem 0.5rem; border-radius: 6px;
+                  background: var(--bg-tertiary); color: var(--accent-blue);
+                  border: 1px solid var(--border-color); font-family: monospace;
                 }
-                .result-range { color: var(--text-secondary); font-size: 0.82rem; margin-left: auto; }
+                .result-range { color: var(--text-secondary); font-size: 13px; margin-left: auto; }
 
                 /* ── File group (OpenGrok style) ── */
-                .file-group { margin-bottom: 1.5rem; border-radius: 4px; overflow: hidden; }
+                .file-group { margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; }
 
                 .file-header {
                   display: flex; align-items: center; gap: 1rem;
                   padding: 0.45rem 1rem;
                   background: var(--bg-secondary);
-                  border-left: 3px solid var(--accent2);
-                  border-bottom: 1px solid var(--border);
-                  border-radius: 4px 4px 0 0;
+                  border-left: 3px solid var(--accent-blue);
+                  border-bottom: 1px solid var(--border-color);
+                  border-radius: 6px 4px 0 0;
                 }
                 .file-path {
                   font-family: 'SFMono-Regular', Consolas, monospace;
-                  color: var(--accent2); font-size: 0.875rem; font-weight: 600;
+                  color: var(--accent-blue); font-size: 15px; font-weight: 600;
                   flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
                   text-decoration: none;
                 }
                 a.file-path:hover { text-decoration: underline; }
                 .file-project {
-                  color: var(--accent3); font-weight: 700;
+                  color: var(--mauve); font-weight: 700;
                 }
                 .file-path-rest { color: var(--text-secondary); font-weight: 400; }
                 .match-count {
-                  color: var(--text-secondary); font-size: 0.72rem;
-                  background: var(--bg-tertiary); border: 1px solid var(--border);
-                  border-radius: 3px; padding: 0.05rem 0.4rem;
+                  color: var(--text-secondary); font-size: 12px;
+                  background: var(--bg-tertiary); border: 1px solid var(--border-color);
+                  border-radius: 6px; padding: 0.05rem 0.4rem;
                   white-space: nowrap; font-family: monospace;
                 }
 
                 /* ── Code lines table ── */
                 .result-lines {
-                  border: 1px solid var(--border); border-top: none;
-                  border-radius: 0 0 4px 4px;
-                  background: var(--bg-primary);
-                  overflow: hidden;
+                  border: 1px solid var(--border-color); border-top: none;
+                  border-radius: 0 0 8px 8px;
+                  background: var(--code-bg);
+                  overflow-x: auto;
                 }
                 .result-line {
-                  display: flex; align-items: stretch;
-                  border-bottom: 1px solid rgba(88,91,112,0.25);
+                  display: flex; align-items: stretch; width: max-content; min-width: 100%;
+                  border-bottom: 1px solid var(--border-color);
                 }
                 .result-line:last-child { border-bottom: none; }
                 .result-line:hover { background: var(--bg-secondary); }
@@ -268,23 +351,24 @@ public class PortalResource {
                   min-width: 4.5rem; text-align: right;
                   padding: 0.25rem 0.75rem;
                   color: var(--text-secondary);
-                  font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.8rem;
+                  font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13px;
                   text-decoration: none; user-select: none;
-                  border-right: 1px solid rgba(88,91,112,0.4);
-                  background: rgba(49,50,68,0.5); flex-shrink: 0;
+                  border-right: 1px solid var(--border-color);
+                  background: var(--bg-secondary); flex-shrink: 0;
+                  position: sticky; left: 0;
                   display: flex; align-items: center; justify-content: flex-end;
                 }
-                .line-num:hover { color: var(--accent2); text-decoration: underline; }
+                .line-num:hover { color: var(--accent-blue); text-decoration: underline; }
 
                 .line-code {
                   padding: 0.25rem 1rem;
-                  font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.82rem;
-                  white-space: pre; overflow: hidden; text-overflow: ellipsis;
+                  font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13px;
+                  white-space: pre;
                   color: var(--text-primary); flex: 1; align-self: center;
                 }
 
                 mark.hl {
-                  background: rgba(249,226,175,0.22); color: var(--yellow);
+                  background: var(--code-bg); color: var(--yellow); font-weight: 700;
                   border-radius: 2px; padding: 0.05em 0.1em;
                   font-style: normal;
                 }
@@ -295,18 +379,18 @@ public class PortalResource {
                   justify-content: center; margin: 2.5rem 0 1.5rem; flex-wrap: wrap;
                 }
                 .page-btn {
-                  padding: 0.3rem 0.75rem; border-radius: 4px;
-                  border: 1px solid var(--border);
+                  padding: 0.3rem 0.75rem; border-radius: 6px;
+                  border: 1px solid var(--control-border);
                   background: var(--bg-secondary); color: var(--text-primary);
-                  font-size: 0.82rem; cursor: pointer; text-decoration: none;
+                  font-size: 13px; cursor: pointer; text-decoration: none;
                   display: inline-block;
                 }
-                .page-btn:hover:not([disabled]):not(.active) { border-color: var(--accent2); color: var(--accent2); }
-                .page-btn.active { background: var(--accent2); color: var(--bg-primary); border-color: var(--accent2); font-weight: 700; cursor: default; }
+                .page-btn:hover:not([disabled]):not(.active) { border-color: var(--accent-blue); color: var(--accent-blue); }
+                .page-btn.active { background: var(--accent-blue); color: var(--on-accent); border-color: var(--accent-blue); font-weight: 700; cursor: default; }
                 .page-btn[disabled] { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
-                .page-ellipsis { padding: 0.3rem 0.3rem; color: var(--text-secondary); font-size: 0.85rem; align-self: center; }
+                .page-ellipsis { padding: 0.3rem 0.3rem; color: var(--text-secondary); font-size: 13px; align-self: center; }
 
-                .no-results { color: var(--text-secondary); padding: 2rem 0; text-align: center; font-size: 0.9rem; }
+                .no-results { color: var(--text-secondary); padding: 2rem 0; text-align: center; font-size: 15px; }
                 .loading { color: var(--text-secondary); padding: 2rem 0; text-align: center; }
 
                 /* ── Left pane ── */
@@ -315,13 +399,13 @@ public class PortalResource {
                 .left-section .search-group label { width: 4.2rem; }
 
                 /* ── Right pane ── */
-                .empty-guide { color: var(--text-secondary); font-size: 0.9rem; padding: 3rem 1rem; text-align: center; line-height: 1.8; }
+                .empty-guide { color: var(--text-secondary); font-size: 15px; padding: 3rem 1rem; text-align: center; line-height: 1.8; }
                 .doc-toolbar {
                   display: flex; align-items: center; gap: 0.8rem;
                   padding: 0.35rem 1rem; flex-shrink: 0;
-                  background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+                  background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);
                 }
-                .doc-title { flex: 1; font-family: monospace; font-size: 0.85rem; font-weight: 700;
+                .doc-title { flex: 1; font-family: monospace; font-size: 13px; font-weight: 700;
                              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 #doc-frame { flex: 1; width: 100%; border: 0; background: #fff; }
 
@@ -329,57 +413,124 @@ public class PortalResource {
                 .chat-head { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; flex-shrink: 0; }
                 .chat-head select { flex: 1; min-width: 0; }
                 #chat-messages { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; padding-bottom: 0.5rem; }
-                .chat-guide { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.6; }
-                .chat-msg { padding: 0.5rem 0.7rem; border-radius: 6px; font-size: 0.85rem; line-height: 1.55;
+                .chat-guide { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+                .chat-msg { padding: 0.5rem 0.7rem; border-radius: 6px; font-size: 13px; line-height: 1.55;
                             white-space: pre-wrap; word-break: break-word; }
                 .chat-user { background: var(--bg-tertiary); align-self: flex-end; max-width: 90%; }
-                .chat-assistant { background: var(--bg-secondary); border: 1px solid var(--border); }
-                .chat-assistant.streaming { border-color: var(--accent2); }
+                .chat-assistant { background: var(--bg-secondary); border: 1px solid var(--border-color); }
+                .chat-assistant.streaming { border-color: var(--accent-blue); }
                 .chat-error { color: var(--red); border: 1px solid var(--red); }
-                .chat-msg code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.8rem;
-                                 background: var(--bg-primary); padding: 0.05rem 0.3rem; border-radius: 3px; }
-                .chat-code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.78rem; background: var(--bg-primary);
-                             padding: 0.5rem 0.6rem; border-radius: 4px; overflow-x: auto; white-space: pre; margin: 0.3rem 0; }
-                .chat-search { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.75rem; color: var(--accent2);
-                               cursor: pointer; padding: 0.15rem 0.4rem; border-left: 2px solid var(--accent2); }
+                .chat-msg code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13px;
+                                 background: var(--bg-primary); padding: 0.05rem 0.3rem; border-radius: 6px; }
+                .chat-code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; background: var(--bg-primary);
+                             padding: 0.5rem 0.6rem; border-radius: 6px; overflow-x: auto; white-space: pre; margin: 0.3rem 0; }
+                .chat-search { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; color: var(--accent-blue);
+                               cursor: pointer; padding: 0.15rem 0.4rem; border-left: 2px solid var(--accent-blue); }
                 .chat-search:hover { background: var(--bg-secondary); }
                 .chat-input { flex-shrink: 0; display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.5rem;
-                              border-top: 1px solid var(--border); }
-                .chat-input textarea { width: 100%; resize: vertical; padding: 0.4rem 0.6rem; border-radius: 4px;
-                                       border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary);
-                                       font-family: inherit; font-size: 0.85rem; outline: none; }
-                .chat-input textarea:focus { border-color: var(--accent2); }
+                              border-top: 1px solid var(--border-color); }
+                .chat-input textarea { width: 100%; resize: vertical; padding: 0.4rem 0.6rem; border-radius: 6px;
+                                       border: 1px solid var(--control-border); background: var(--bg-primary); color: var(--text-primary);
+                                       font-family: inherit; font-size: 13px; outline: none; }
+                .chat-input textarea:focus { border-color: var(--accent-blue); }
                 .chat-buttons { display: flex; gap: 0.4rem; justify-content: flex-end; }
                 .log-header {
                   display: flex; align-items: center; gap: 1rem;
                   padding: 0.35rem 1rem;
-                  background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+                  background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);
                   flex-shrink: 0;
                 }
-                .log-title  { font-family: monospace; font-size: 0.85rem; font-weight: 700; flex: 1; }
-                .log-status { font-size: 0.78rem; color: var(--text-secondary); font-family: monospace; }
+                .log-title  { font-family: monospace; font-size: 13px; font-weight: 700; flex: 1; }
+                .log-status { font-size: 12px; color: var(--text-secondary); font-family: monospace; }
                 .log-rerun  {
-                  background: none; border: 1px solid var(--border); color: var(--text-secondary);
-                  border-radius: 3px; cursor: pointer; padding: 0.1rem 0.55rem; font-size: 0.78rem;
+                  background: none; border: 1px solid var(--control-border); color: var(--text-secondary);
+                  border-radius: 6px; cursor: pointer; padding: 0.1rem 0.55rem; font-size: 12px;
                 }
-                .log-rerun:hover  { border-color: var(--accent2); color: var(--accent2); }
+                .log-rerun:hover  { border-color: var(--accent-blue); color: var(--accent-blue); }
                 .log-close  {
-                  background: none; border: 1px solid var(--border); color: var(--text-secondary);
-                  border-radius: 3px; cursor: pointer; padding: 0.1rem 0.55rem; font-size: 0.78rem;
+                  background: none; border: 1px solid var(--control-border); color: var(--text-secondary);
+                  border-radius: 6px; cursor: pointer; padding: 0.1rem 0.55rem; font-size: 12px;
                 }
                 .log-close:hover  { border-color: var(--red); color: var(--red); }
                 #build-log-output {
                   flex: 1; overflow-y: auto; padding: 0.6rem 1rem;
                   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-                  font-size: 0.78rem; line-height: 1.45; color: #c8d3f5;
+                  font-size: 13px; line-height: 1.45; color: var(--text-primary);
                   white-space: pre-wrap; word-break: break-word;
-                  background: #08080f;
+                  background: var(--code-bg);
+                }
+
+                /* ── Theme choice, list button, bottom buttons ── */
+                .theme-select { padding: 0.32rem 0.5rem; border-radius: 6px; border: 1px solid var(--control-border);
+                                background: var(--bg-tertiary); color: var(--text-primary); font-size: 13px; cursor: pointer; }
+                #list-toggle, #pane-tabs, #pane-curtain { display: none; }
+                ::placeholder { color: var(--text-secondary); opacity: 1; }
+                #left { max-width: calc(100vw - 300px); }
+                #pane-splitter { position: relative; z-index: 2; touch-action: none; }
+
+                @media (pointer: coarse) {
+                  button, select, input[type=text], textarea { min-height: 40px; }
+                  button, select { min-width: 40px; }
+                  /* A wider area to take hold of than the line that is drawn. */
+                  #pane-splitter::before { content: ''; position: absolute; top: 0; bottom: 0; left: -9px; right: -9px; }
+                }
+
+                @media (max-width: 1099px) {
+                  header { padding-top: max(0.4rem, env(safe-area-inset-top));
+                           padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right));
+                           column-gap: 0.75rem; row-gap: 0.4rem; }
+                  #pane-splitter { display: none; }
+                  #layout { position: relative; }
+                  .log-header, .doc-toolbar { flex-wrap: wrap; gap: 0.5rem; }
+                  .log-title, .doc-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                  .result-query, .hit-title { overflow-wrap: anywhere; }
+                }
+
+                /* Tablet, phone on its side: the result fills the width, the search side is laid over it. */
+                @media (min-width: 700px) and (max-width: 1099px) {
+                  #list-toggle { display: inline-block; }
+                  /* !important: against the width dragged on a wide screen, an inline style. */
+                  #left { position: absolute; top: 0; bottom: 0; left: 0; z-index: 20; width: min(420px, 85vw) !important;
+                          max-width: none; background: var(--bg-primary); border-right: 1px solid var(--control-border);
+                          box-shadow: 4px 0 24px var(--shadow); padding-left: env(safe-area-inset-left);
+                          transform: translateX(-105%); visibility: hidden;
+                          transition: transform 0.2s ease, visibility 0.2s; }
+                  #layout.list-open #left { transform: none; visibility: visible; }
+                  #layout.list-open #pane-curtain { display: block; position: absolute; inset: 0; z-index: 19; background: var(--backdrop); }
+                }
+
+                /* Upright phone: one side at a time, chosen by the buttons at the bottom. */
+                @media (max-width: 699px) {
+                  .header-brand p { display: none; }
+                  .search-forms { gap: 0.5rem; }
+                  #left { width: 100% !important; max-width: none; }
+                  #layout[data-pane=search] #right, #layout[data-pane=result] #left { display: none; }
+                  .view { padding: 0.75rem; }
+                  .left-panel { padding: 0.75rem; }
+                  .search-group { flex-wrap: wrap; }
+                  .search-group input[type=text] { flex: 1 1 5rem; }
+                  input[type=text], select, textarea, .search-group input[type=text], .search-group select,
+                  .chat-input textarea, select.page-size, .filter-input, .theme-select { font-size: 16px; }
+                  #pane-tabs { display: flex; flex: 0 0 auto; background: var(--bg-secondary); border-top: 1px solid var(--border-color);
+                               padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+                  #pane-tabs button { flex: 1; min-height: 48px; border: 0; background: none; cursor: pointer;
+                                      font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+                  #pane-tabs button[aria-pressed=true] { background: var(--bg-tertiary); color: var(--accent-blue); }
+                }
+
+                /* Little height: a phone on its side. */
+                @media (max-width: 1099px) and (max-height: 499px) {
+                  header { padding-top: 2px; padding-bottom: 2px; }
+                  .header-brand p { display: none; }
+                  #pane-tabs button { min-height: 40px; }
                 }
               </style>
             </head>
+            """).concat("""
             <body>
 
             <header>
+              <button class="btn" id="list-toggle" onclick="toggleList()" title="Search and projects" aria-label="Search and projects">&#9776;</button>
               <div class="header-brand">
                 <h1><a href="./">🦅 code-raptor</a></h1>
                 <p id="project-count-header">Cross-project symbol &amp; Javadoc search</p>
@@ -393,10 +544,16 @@ public class PortalResource {
                 </select>
                 <button class="btn" id="rebuild-btn" data-task="rebuild" onclick="doRebuild(this)"
                         title="Rebuild what the selected search reads, for every project">&#8635; Rebuild</button>
+                <select id="theme-select" class="theme-select" title="Theme" aria-label="Theme" onchange="setTheme(this.value)">
+                  <option value="mist">Mist</option>
+                  <option value="dusk">Dusk</option>
+                  <option value="light-clean">Light Clean</option>
+                  <option value="light-warm">Light Warm</option>
+                </select>
               </div>
             </header>
 
-            <div id="layout">
+            <div id="layout" data-pane="search">
               <div id="left">
                 <div class="left-tabs">
                   <button class="left-tab active" data-panel="search" onclick="showLeftPanel('search')">Search</button>
@@ -471,12 +628,13 @@ public class PortalResource {
                 </div>
               </div>
 
+              <div id="pane-curtain" onclick="closeList()"></div>
               <div id="pane-splitter" title="Drag to resize"></div>
 
               <div id="right">
                 <div class="view active" id="view-empty">
                   <div class="empty-guide">
-                    Search a symbol or Javadoc on the left.<br>
+                    Search a symbol or Javadoc to begin.<br>
                     Search results, Javadoc pages and build logs appear here.
                   </div>
                 </div>
@@ -518,6 +676,11 @@ public class PortalResource {
               </div>
             </div>
 
+            <nav id="pane-tabs">
+              <button data-pane="search" aria-pressed="true" onclick="showPane('search')">Search</button>
+              <button data-pane="result" aria-pressed="false" onclick="showPane('result')">Result</button>
+            </nav>
+
             <script>
               // The code editor (code-server). When the server is given a URL for it (code.raptor.editor-url, relative
               // to this page, e.g. "editor/"), the editor is served under this page's own address; otherwise it is the
@@ -534,6 +697,28 @@ public class PortalResource {
               function hide(id) { document.getElementById(id).style.display = 'none'; }
               function setInner(id, html) { document.getElementById(id).innerHTML = html; }
 
+              // ── Theme ──────────────────────────────────────────────────────
+              function applyTheme(name) {
+                document.documentElement.setAttribute('data-theme', name);
+                document.getElementById('theme-select').value = name;
+                // The browser's own bar on a phone takes the colour of the header.
+                document.querySelector('meta[name=theme-color]').content =
+                  getComputedStyle(document.documentElement).getPropertyValue('--bg-secondary').trim();
+              }
+              function setTheme(name) { localStorage.setItem('code-raptor-theme', name); applyTheme(name); }
+              applyTheme(themeName(localStorage.getItem('code-raptor-theme')));
+
+              // ── Narrow screens ─────────────────────────────────────────────
+              // A phone shows one side at a time (data-pane); a tablet lays the search side over the result (list-open).
+              // On a wide screen neither has an effect.
+              function showPane(name) {
+                document.getElementById('layout').dataset.pane = name;
+                document.querySelectorAll('#pane-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pane === name));
+              }
+              function toggleList() { document.getElementById('layout').classList.toggle('list-open'); }
+              function closeList() { document.getElementById('layout').classList.remove('list-open'); }
+              function showResultSide() { showPane('result'); closeList(); }
+
               // ── Right pane views ───────────────────────────────────────────
               // One view is shown at a time. Each view remembers the address that
               // reproduces it, so a reload or a shared link reopens the same view.
@@ -545,6 +730,7 @@ public class PortalResource {
                 document.querySelectorAll('#right .view').forEach(v =>
                   v.classList.toggle('active', v.id === 'view-' + name));
                 history.replaceState(null, '', viewUrls[name] || './');
+                if (name !== 'empty') showResultSide();
               }
 
               function setViewUrl(name, url) {
@@ -793,7 +979,7 @@ public class PortalResource {
                       tags += '<a class="tag tag-docs doc-link" style="text-decoration:none" href="docs/' + enc(p.name) + '/index.html" data-doc-title="' + esc(p.name + ' \u203a ' + label) + '">' + label + '</a>';
                     }
                     const sub = (p.isMaven && p.groupId && p.artifactId)
-                      ? '<span style="display:block;font-size:0.72rem;color:var(--text-secondary);font-family:monospace;font-weight:400;margin-top:1px;">' + esc(p.groupId) + ':' + esc(p.artifactId) + '</span>' : '';
+                      ? '<span style="display:block;font-size: 12px;color:var(--text-secondary);font-family:monospace;font-weight:400;margin-top:1px;">' + esc(p.groupId) + ':' + esc(p.artifactId) + '</span>' : '';
                     const ideUrl = editorBase() + '/?folder=' + enc('%%WORKS_DIR%%' + p.name);
                     const hasBuild = !!p.buildSystem;
                     // Maven/Gradle/Cargo ship a doc generator; for C/C++ build systems the
@@ -1168,8 +1354,10 @@ public class PortalResource {
                 const splitter = document.getElementById('pane-splitter');
                 const savedWidth = localStorage.getItem('code-raptor-left-width');
                 if (savedWidth) left.style.width = savedWidth + 'px';
-                splitter.addEventListener('mousedown', e => {
+                splitter.addEventListener('pointerdown', e => {
+                  if (e.button !== 0) return;
                   e.preventDefault();
+                  try { splitter.setPointerCapture(e.pointerId); } catch (_) {}
                   document.body.classList.add('pane-dragging');
                   const startX = e.clientX;
                   const startW = left.getBoundingClientRect().width;
@@ -1179,12 +1367,14 @@ public class PortalResource {
                   }
                   function onUp() {
                     document.body.classList.remove('pane-dragging');
-                    document.removeEventListener('mousemove', onMove);
-                    document.removeEventListener('mouseup', onUp);
+                    splitter.removeEventListener('pointermove', onMove);
+                    splitter.removeEventListener('pointerup', onUp);
+                    splitter.removeEventListener('pointercancel', onUp);
                     localStorage.setItem('code-raptor-left-width', Math.round(left.getBoundingClientRect().width));
                   }
-                  document.addEventListener('mousemove', onMove);
-                  document.addEventListener('mouseup', onUp);
+                  splitter.addEventListener('pointermove', onMove);
+                  splitter.addEventListener('pointerup', onUp);
+                  splitter.addEventListener('pointercancel', onUp);
                 });
               })();
 
@@ -1212,7 +1402,7 @@ public class PortalResource {
             </script>
             </body>
             </html>
-            """;
+            """);
 
     @Inject
     CodeRaptorConfig config;
