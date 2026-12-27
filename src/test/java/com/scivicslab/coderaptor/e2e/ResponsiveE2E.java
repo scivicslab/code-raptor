@@ -209,8 +209,10 @@ public class ResponsiveE2E {
         if (s.phone() || s.overlay()) check(!onScreen(page, "#left"), at + ": the search side is out of the way of " + what);
     }
 
+    /** Measured again for up to 3 s: on a busy machine the list may still be sliding in when it is first measured. */
     static void inside(Page page, String what) {
         List<?> out = (List<?>) page.evaluate(OUTSIDE);
+        for (int i = 0; i < 30 && !out.isEmpty(); i++) { page.waitForTimeout(100); out = (List<?>) page.evaluate(OUTSIDE); }
         check(out.isEmpty(), what + ": nothing is outside the screen" + (out.isEmpty() ? "" : " " + out));
     }
 
