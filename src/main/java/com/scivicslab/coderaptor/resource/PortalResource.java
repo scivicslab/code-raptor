@@ -108,26 +108,47 @@ public class PortalResource {
                 --shadow: rgba(0, 0, 0, 0.45);
                 --backdrop: rgba(0, 0, 0, 0.55);
               }
+              html[data-theme="dracula"] {
+                color-scheme: dark;
+                --bg-primary: #282a36;
+                --bg-secondary: #21222c;
+                --bg-tertiary: #383a4a;
+                --user-bg: #3d3a56;
+                --code-bg: #1e1f29;
+                --text-primary: #f8f8f2;
+                --text-secondary: #b9c0dc;
+                --accent-blue: #c9a6fb;
+                --green: #50fa7b;
+                --red: #ff9c9c;
+                --yellow: #f1fa8c;
+                --mauve: #ff92d0;
+                --cyan: #8be9fd;
+                --on-accent: #21222c;
+                --control-border: #8791bd;
+                --border-color: #44475a;
+                --shadow: rgba(0, 0, 0, 0.5);
+                --backdrop: rgba(0, 0, 0, 0.6);
+              }
               html[data-theme="forest"] {
                 color-scheme: dark;
-                --bg-primary: #03200f;
-                --bg-secondary: #02150a;
-                --bg-tertiary: #0a3319;
-                --user-bg: #0c3f20;
-                --code-bg: #021208;
-                --text-primary: #dcebe0;
-                --text-secondary: #a9c6b4;
-                --accent-blue: #9fe0c0;
-                --green: #86dba0;
-                --red: #ffa8a0;
-                --yellow: #e6cf7e;
-                --mauve: #d3b8f5;
-                --cyan: #7fd8d0;
-                --on-accent: #02150a;
-                --control-border: #6f9682;
-                --border-color: #1c4d2e;
-                --shadow: rgba(0, 8, 3, 0.6);
-                --backdrop: rgba(0, 8, 3, 0.65);
+                --bg-primary: #1a4534;
+                --bg-secondary: #153a2b;
+                --bg-tertiary: #245440;
+                --user-bg: #295c47;
+                --code-bg: #113125;
+                --text-primary: #f2f5ee;
+                --text-secondary: #c8d8ca;
+                --accent-blue: #aae6ca;
+                --green: #9fe0ad;
+                --red: #ffc0b8;
+                --yellow: #f2dc86;
+                --mauve: #e0c8fa;
+                --cyan: #9ce2dc;
+                --on-accent: #0e261b;
+                --control-border: #8fb29f;
+                --border-color: #37664f;
+                --shadow: rgba(0, 16, 9, 0.5);
+                --backdrop: rgba(0, 16, 9, 0.6);
               }
               html[data-theme="wine"] {
                 color-scheme: dark;
@@ -322,7 +343,7 @@ public class PortalResource {
                 // Before the style is applied, so a saved theme does not flash the default one first.
                 // Names other programs of the family used to save are read as the theme that replaced them.
                 function themeName(saved) {
-                  if (['mist', 'dusk', 'black', 'zenburn', 'forest', 'wine', 'light-clean', 'light-warm'].includes(saved)) return saved;
+                  if (['mist', 'dusk', 'black', 'zenburn', 'dracula', 'forest', 'wine', 'light-clean', 'light-warm'].includes(saved)) return saved;
                   return String(saved).startsWith('dark-') ? 'dusk' : 'mist';
                 }
                 document.documentElement.setAttribute('data-theme', themeName(localStorage.getItem('code-raptor-theme')));
@@ -633,6 +654,7 @@ public class PortalResource {
                   <option value="dusk">Dusk</option>
                   <option value="black">Black</option>
                   <option value="zenburn">Zenburn</option>
+                  <option value="dracula">Dracula</option>
                   <option value="forest">Forest</option>
                   <option value="wine">Wine</option>
                   <option value="light-clean">Light Clean</option>

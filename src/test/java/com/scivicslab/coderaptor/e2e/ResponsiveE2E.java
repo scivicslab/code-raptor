@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Browser check of the responsive screen and of the eight themes. It is not a unit test: run it against a running
+ * Browser check of the responsive screen and of the nine themes. It is not a unit test: run it against a running
  * code-raptor whose works directory holds at least one Maven project with Javadoc pages, and where searching the
  * symbol {@code tell} finds a line wider than a phone.
  *
@@ -41,7 +41,7 @@ public class ResponsiveE2E {
     static final List<Size> SIZES = List.of(new Size(390, 844, true), new Size(667, 375, true),
             new Size(844, 390, true), new Size(768, 1024, true), new Size(1024, 768, true), PC);
 
-    static final List<String> THEMES = List.of("mist", "dusk", "black", "zenburn", "forest", "wine", "light-clean", "light-warm");
+    static final List<String> THEMES = List.of("mist", "dusk", "black", "zenburn", "dracula", "forest", "wine", "light-clean", "light-warm");
     static final String THEME_KEY = "code-raptor-theme";
 
     static String base = "http://localhost:29350";
@@ -416,7 +416,7 @@ public class ResponsiveE2E {
             Page page = open(ctx, new ArrayList<>());
             step("theme choice", () -> {
                 check(THEMES.equals(page.evaluate("() => Array.from(document.querySelectorAll('#theme-select option')).map(o => o.value)")),
-                        "there are the eight themes, in order");
+                        "there are the nine themes, in order");
                 check("mist".equals(theme(page)) && "mist".equals(page.inputValue("#theme-select")), "the first visit shows Mist");
                 page.selectOption("#theme-select", "light-warm");
                 page.reload();
