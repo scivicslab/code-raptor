@@ -205,8 +205,8 @@ public class ResponsiveE2E {
     /** After a result was opened: it is shown, and on a narrow screen the search side is out of the way. */
     static void resultShown(Page page, Size s, String at, String what) {
         settle(page, 300);
-        check(onScreen(page, what), at + ": " + what + " is shown");
-        if (s.phone() || s.overlay()) check(!onScreen(page, "#left"), at + ": the search side is out of the way of " + what);
+        check(becomes(page, what, true), at + ": " + what + " is shown");
+        if (s.phone() || s.overlay()) check(becomes(page, "#left", false), at + ": the search side is out of the way of " + what);
     }
 
     /** Measured again for up to 3 s: on a busy machine the list may still be sliding in when it is first measured. */
